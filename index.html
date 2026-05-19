@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberLex | IT Act 2000 — Offences & Penalties</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+  <div class="scanline-overlay"></div>
+  <div class="cyber-wrapper">
+
+    <!-- HEADER -->
+    <header class="cyber-header" id="top">
+      <div class="header-glitch-bar"></div>
+      <div class="header-content">
+        <div class="logo-block">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-text">
+            <span class="logo-main">CYBERLEX</span>
+            <span class="logo-sub">IT ACT 2000 // OFFENCES & PENALTIES MODULE</span>
+          </div>
+        </div>
+        <nav class="header-nav">
+          <a href="#offences" class="nav-link active">OFFENCES</a>
+          <a href="#compare" class="nav-link">COMPARE</a>
+          <a href="#charts" class="nav-link">ANALYTICS</a>
+          <a href="#timeline" class="nav-link">TIMELINE</a>
+          <a href="#flashcards" class="nav-link">FLASHCARDS</a>
+          <a href="#quiz" class="nav-link">QUIZ</a>
+        </nav>
+        <div class="header-status">
+          <span class="status-dot"></span>
+          <span class="status-text">LIVE DATABASE</span>
+        </div>
+      </div>
+      <div class="header-glitch-bar bottom"></div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-content">
+        <div class="hero-tag">INFORMATION TECHNOLOGY ACT, 2000 // AMENDED 2008 &amp; 2021</div>
+        <h1 class="hero-title">
+          <span class="glitch-text" data-text="OFFENCES &amp;">OFFENCES &amp;</span><br/>
+          <span class="glitch-text accent" data-text="PENALTIES">PENALTIES</span>
+        </h1>
+        <p class="hero-sub">India's premier cyber law intelligence system. Explore every offence, section, punishment and case law — built for students, lawyers &amp; researchers.</p>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-num" id="counter-offences">0</span><span class="hstat-label">Offences</span></div>
+          <div class="hstat"><span class="hstat-num" id="counter-sections">0</span><span class="hstat-label">Sections</span></div>
+          <div class="hstat"><span class="hstat-num" id="counter-cases">0</span><span class="hstat-label">Case Laws</span></div>
+          <div class="hstat"><span class="hstat-num" id="counter-years">0</span><span class="hstat-label">Years Active</span></div>
+        </div>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="document.getElementById('offences').scrollIntoView({behavior:'smooth'})">
+            <span>EXPLORE OFFENCES</span><div class="btn-glow"></div>
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">START QUIZ</button>
+        </div>
+      </div>
+      <div class="hero-decor">
+        <svg class="cyber-shield-svg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 10 L190 50 L190 130 Q190 190 100 220 Q10 190 10 130 L10 50 Z" stroke="var(--cyan)" stroke-width="2" fill="rgba(0,255,255,0.03)" class="shield-path"/>
+          <path d="M100 30 L170 62 L170 128 Q170 178 100 200 Q30 178 30 128 L30 62 Z" stroke="var(--cyan)" stroke-width="1" fill="none" stroke-dasharray="5,3" class="shield-inner"/>
+          <text x="100" y="120" text-anchor="middle" fill="var(--cyan)" font-family="Orbitron,sans-serif" font-size="28" class="shield-text">IT</text>
+          <text x="100" y="148" text-anchor="middle" fill="var(--cyan)" font-family="Orbitron,sans-serif" font-size="12">ACT 2000</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SEARCH ENGINE -->
+    <section class="search-section" id="offences">
+      <div class="section-header">
+        <div class="sh-line"></div>
+        <h2 class="section-title">OFFENCE DATABASE</h2>
+        <div class="sh-line"></div>
+      </div>
+      <div class="search-engine">
+        <div class="search-bar-wrap">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search offences, sections, keywords..."/>
+          <span class="search-count" id="search-count">29 Results</span>
+        </div>
+        <div class="filter-row">
+          <select class="filter-select" id="filter-severity">
+            <option value="">ALL SEVERITIES</option>
+            <option value="critical">CRITICAL</option>
+            <option value="high">HIGH</option>
+            <option value="medium">MEDIUM</option>
+            <option value="low">LOW</option>
+          </select>
+          <select class="filter-select" id="filter-category">
+            <option value="">ALL CATEGORIES</option>
+            <option value="data">Data &amp; Privacy</option>
+            <option value="financial">Financial Fraud</option>
+            <option value="content">Content Offences</option>
+            <option value="system">System Attacks</option>
+            <option value="identity">Identity Crimes</option>
+            <option value="terrorism">Terrorism &amp; Security</option>
+            <option value="emerging">Emerging Tech Crimes</option>
+          </select>
+          <select class="filter-select" id="filter-bail">
+            <option value="">BAIL STATUS</option>
+            <option value="bailable">Bailable</option>
+            <option value="non-bailable">Non-Bailable</option>
+          </select>
+          <button class="filter-reset-btn" id="reset-filters">RESET ALL</button>
+        </div>
+      </div>
+      <div class="offences-grid" id="offences-grid"></div>
+      <div class="no-results" id="no-results" style="display:none;">
+        <div class="nr-icon">&#9888;</div>
+        <div class="nr-text">NO OFFENCES MATCH YOUR QUERY</div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TOOL -->
+    <section class="compare-section" id="compare">
+      <div class="section-header">
+        <div class="sh-line"></div>
+        <h2 class="section-title">OFFENCE COMPARISON TOOL</h2>
+        <div class="sh-line"></div>
+      </div>
+      <p class="section-desc">Select two offences to compare their sections, punishments, and legal nature side by side.</p>
+      <div class="compare-selectors">
+        <div class="compare-col">
+          <label class="compare-label">OFFENCE A</label>
+          <select class="compare-select" id="compare-a"><option value="">— SELECT OFFENCE —</option></select>
+        </div>
+        <div class="compare-vs">VS</div>
+        <div class="compare-col">
+          <label class="compare-label">OFFENCE B</label>
+          <select class="compare-select" id="compare-b"><option value="">— SELECT OFFENCE —</option></select>
+        </div>
+      </div>
+      <button class="btn-primary compare-btn" id="compare-btn"><span>COMPARE NOW</span><div class="btn-glow"></div></button>
+      <div class="compare-result" id="compare-result" style="display:none;"></div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts-section" id="charts">
+      <div class="section-header">
+        <div class="sh-line"></div>
+        <h2 class="section-title">ANALYTICS DASHBOARD</h2>
+        <div class="sh-line"></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card"><h3 class="chart-title">JAIL TERMS BY OFFENCE (YEARS)</h3><canvas id="chart-jail"></canvas></div>
+        <div class="chart-card"><h3 class="chart-title">FINE AMOUNTS (&#8377; LAKHS)</h3><canvas id="chart-fines"></canvas></div>
+        <div class="chart-card"><h3 class="chart-title">OFFENCES BY CATEGORY</h3><canvas id="chart-category"></canvas></div>
+        <div class="chart-card"><h3 class="chart-title">BAILABLE vs NON-BAILABLE</h3><canvas id="chart-bail"></canvas></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section" id="timeline">
+      <div class="section-header">
+        <div class="sh-line"></div>
+        <h2 class="section-title">LEGAL EVOLUTION TIMELINE</h2>
+        <div class="sh-line"></div>
+      </div>
+      <div class="timeline-container" id="timeline-container"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="flashcards-section" id="flashcards">
+      <div class="section-header">
+        <div class="sh-line"></div>
+        <h2 class="section-title">EXAM FLASHCARDS</h2>
+        <div class="sh-line"></div>
+      </div>
+      <p class="section-desc">Click the card to flip and reveal the answer. Use arrows to navigate.</p>
+      <div class="flashcard-arena">
+        <button class="fc-nav" id="fc-prev">&#9664;</button>
+        <div class="flashcard-wrap" id="flashcard-wrap">
+          <div class="flashcard" id="flashcard">
+            <div class="fc-front">
+              <div class="fc-tag" id="fc-tag">Q 1 of 20</div>
+              <div class="fc-question" id="fc-question">Loading...</div>
+              <div class="fc-hint">CLICK TO REVEAL ANSWER</div>
+            </div>
+            <div class="fc-back">
+              <div class="fc-answer" id="fc-answer">Loading...</div>
+              <div class="fc-section" id="fc-section"></div>
+            </div>
+          </div>
+        </div>
+        <button class="fc-nav" id="fc-next">&#9654;</button>
+      </div>
+      <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-progress-fill"></div></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section" id="quiz">
+      <div class="section-header">
+        <div class="sh-line"></div>
+        <h2 class="section-title">GUESS THE SECTION — QUIZ</h2>
+        <div class="sh-line"></div>
+      </div>
+      <div class="quiz-arena" id="quiz-arena">
+        <div class="quiz-start" id="quiz-start">
+          <div class="quiz-start-icon">&#127919;</div>
+          <h3>Test Your Cyber Law Knowledge</h3>
+          <p>30 questions • Timed • MCQ format</p>
+          <div class="quiz-mode-select">
+            <button class="qmode-btn active" data-mode="easy">EASY</button>
+            <button class="qmode-btn" data-mode="medium">MEDIUM</button>
+            <button class="qmode-btn" data-mode="hard">HARD</button>
+          </div>
+          <button class="btn-primary" id="quiz-start-btn"><span>START QUIZ</span><div class="btn-glow"></div></button>
+        </div>
+        <div class="quiz-game" id="quiz-game" style="display:none;">
+          <div class="quiz-header-row">
+            <div class="quiz-info">Q <span id="q-current">1</span> / <span id="q-total">10</span></div>
+            <div class="quiz-timer-wrap">
+              <div class="quiz-timer" id="quiz-timer">30</div>
+              <div class="quiz-timer-ring">
+                <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle id="timer-ring-circle" cx="25" cy="25" r="22" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-dasharray="138" stroke-dashoffset="0" transform="rotate(-90 25 25)"/></svg>
+              </div>
+            </div>
+            <div class="quiz-score-display">SCORE: <span id="quiz-score-live">0</span></div>
+          </div>
+          <div class="quiz-progress-bar"><div class="quiz-prog-fill" id="quiz-prog-fill"></div></div>
+          <div class="quiz-question-box"><div class="quiz-q-text" id="quiz-q-text"></div></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+        <div class="quiz-result" id="quiz-result" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay" style="display:none;">
+      <div class="modal-box" id="modal-box">
+        <button class="modal-close" id="modal-close">&#10005;</button>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="cyber-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">&#9889; CYBERLEX</span>
+          <p>India's most comprehensive interactive study platform for IT Act 2000 &amp; Cyber Law.</p>
+        </div>
+        <div class="footer-links">
+          <span class="fl-title">QUICK LINKS</span>
+          <a href="#offences">Offences DB</a>
+          <a href="#compare">Compare Tool</a>
+          <a href="#charts">Analytics</a>
+          <a href="#flashcards">Flashcards</a>
+          <a href="#quiz">Quiz</a>
+        </div>
+        <div class="footer-disclaimer">
+          <span class="fl-title">DISCLAIMER</span>
+          <p>For educational purposes only. Based on IT Act 2000 and amendments. Consult a qualified lawyer for legal advice.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&#169; 2024 CYBERLEX // INFORMATION TECHNOLOGY ACT 2000 // EDUCATIONAL MODULE</span>
+      </div>
+    </footer>
+
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/flashcards.js"></script>
+</body>
+</html>
